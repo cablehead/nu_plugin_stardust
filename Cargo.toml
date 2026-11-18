@@ -7,9 +7,9 @@ license = "MIT"
 publish = false
 
 [dependencies]
-# Must match the installed nu (0.116.0): plugins are refused across versions.
-nu-plugin = "=0.116.0"
-nu-protocol = { version = "=0.116.0", features = ["plugin"] }
+# Must match the installed nu (0.117.0): plugins are refused across versions.
+nu-plugin = "=0.117.0"
+nu-protocol = { version = "=0.117.0", features = ["plugin"] }
 # The static feature links libstardust_full.a: one self-contained binary,
 # so nu can launch it without LD_LIBRARY_PATH.
 stardust = { path = "../stardust-alpha-2610240014/abi/bindings/rust", features = ["static"] }
