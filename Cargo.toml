@@ -16,3 +16,11 @@ stardust = { path = "../stardust-alpha-2610240014/abi/bindings/rust", features =
 chrono = "0.4"
 serde = { version = "1", features = ["derive"] }
 typetag = "0.2"
+
+# Prototype: the plugin framework from the plugin-stream-hooks branch of nushell
+# (0.116.0 plus SignalAction::Disconnect and EngineInterface::register_output_dropped_handler).
+[patch.crates-io]
+nu-plugin = { path = "../nushell-plugin-hooks/crates/nu-plugin" }
+nu-plugin-core = { path = "../nushell-plugin-hooks/crates/nu-plugin-core" }
+nu-plugin-protocol = { path = "../nushell-plugin-hooks/crates/nu-plugin-protocol" }
+nu-protocol = { path = "../nushell-plugin-hooks/crates/nu-protocol" }

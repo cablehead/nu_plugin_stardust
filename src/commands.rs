@@ -495,6 +495,10 @@ impl PluginCommand for Subscribe {
                 cancel.cancel();
             }
         }))?;
+        // nu stopped reading (`| first n`), or went away: cancel from the
+        // plugin's reader thread, which wakes a waiting `next` at once.
+        let cancel = canceller.clone();
+        let dropped_guard = engine.register_output_dropped_handler(Box::new(move || cancel.cancel()))?;
         // An interrupt that landed before the handler existed.
         if engine.signals().interrupted() {
             canceller.cancel();
@@ -502,6 +506,7 @@ impl PluginCommand for Subscribe {
         let events = EventStream {
             _db: db,
             _guard: guard,
+            _dropped_guard: dropped_guard,
             sub: Some(subscription),
             engine: engine.clone(),
             span: call.head,
@@ -514,13 +519,15 @@ impl PluginCommand for Subscribe {
 /// How long `next` waits before checking that nu is still there.
 const LIVENESS: Duration = Duration::from_secs(1);
 
-/// Ctrl-C reaches the stream through a signal handler, but nothing tells a
-/// waiting iterator that nu dropped the stream (after `| first n`) or exited,
-/// and the plugin cannot exit while this thread runs. So between events it
-/// pings nu, and ends when that fails. Dropping the subscription cancels it.
+/// Ctrl-C reaches the stream through a signal handler, and nu dropping the
+/// stream (after `| first n`) or exiting through an output-dropped handler:
+/// each cancels the subscription, which wakes a waiting `next`. As a backstop,
+/// between events it also pings nu, and ends when that fails. Dropping the
+/// subscription cancels it.
 struct EventStream {
     _db: Arc<Database>,
     _guard: HandlerGuard,
+    _dropped_guard: HandlerGuard,
     sub: Option<stardust::Subscription>,
     engine: EngineInterface,
     span: Span,

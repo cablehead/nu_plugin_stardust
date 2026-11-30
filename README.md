@@ -235,10 +235,12 @@ Entity references stay as `{#link id}` records.
   Stardust wakes it.
   - Ctrl-C: a signal handler (`engine.register_signal_handler`) calls a
     `Canceller`, which wakes the waiting `next` at once.
-  - nu exiting: nothing tells a waiting iterator that nu has gone, and the
-    plugin can't exit while that thread runs. So between events the stream
-    waits at most 1 s, pings nu, and ends when the ping fails. A `next`
-    future dropped mid-wait loses no event.
+  - `| first n`, or nu exiting: `engine.register_output_dropped_handler`
+    cancels as soon as nu drops the stream or nu-plugin loses nu.
+  - Backstop: between events the stream waits at most 1 s, pings nu, and ends
+    when the ping fails. A `next` future dropped mid-wait loses no event.
+  (The output-dropped handler needs the nushell
+  `plugin-stream-hooks` prototype branch; see `[patch.crates-io]`.)
 
 ## Example: TodoMVC
 
@@ -259,11 +261,10 @@ each viewer streams a live query over SSE.
   foreground command also ends subscriptions running in background jobs.
 - **`job kill` doesn't reach the plugin.** A killed job's subscription keeps
   running until its next event, then stops.
-- **Abandoned streams linger.** After `stardust subscribe … | first n`, the
-  subscription ends at its next event, not immediately.
 
-The last three come from the same gap: nu doesn't tell a plugin's iterator
-that its reader has gone.
+The last two come from the same gap: nu doesn't tell a plugin which call a
+signal was for. (An abandoned `stardust subscribe … | first n` used to linger
+until its next event; it now ends at once.)
 
 ## Smoke test
 

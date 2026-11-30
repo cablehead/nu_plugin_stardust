@@ -1134,9 +1134,7 @@ dependencies = [
 
 [[package]]
 name = "nu-config"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3cf2614395b32b611aab1144863d74a00cc88a58ce613f4c37fb00685be676da"
+version = "0.116.0"
 dependencies = [
  "derive_more",
  "derive_setters",
@@ -1148,9 +1146,7 @@ dependencies = [
 
 [[package]]
 name = "nu-derive-value"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8afb8851aef3f821c99450af47563ebf477da7d8e0191332c3253cbca038cf5"
+version = "0.116.0"
 dependencies = [
  "heck",
  "proc-macro-error3",
@@ -1162,8 +1158,6 @@ dependencies = [
 [[package]]
 name = "nu-engine"
 version = "0.116.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8d80da5ef844cd5f374d35d5d390acffbac5ac7035b828bebc72940c1d43c32"
 dependencies = [
  "fancy-regex",
  "log",
@@ -1176,9 +1170,7 @@ dependencies = [
 
 [[package]]
 name = "nu-experimental"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8900751ec5ddae2757ec9f8095b7c11ab470e84e689b2ff8ac4d945b4f2f4ef0"
+version = "0.116.0"
 dependencies = [
  "itertools 0.15.0",
  "thiserror 2.0.21",
@@ -1186,9 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "nu-glob"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "562d41b0098df79d66e5a47537744ea901954260c23e7515f2117ebac6246fad"
+version = "0.116.0"
 dependencies = [
  "anyhow",
  "log",
@@ -1198,9 +1188,7 @@ dependencies = [
 
 [[package]]
 name = "nu-path"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0909df2d047a887b37329b463d1a852246d40900bfd244f93ce32f4e3e3be7d3"
+version = "0.116.0"
 dependencies = [
  "dirs",
  "omnipath",
@@ -1211,8 +1199,6 @@ dependencies = [
 [[package]]
 name = "nu-plugin"
 version = "0.116.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "502900278856b6ed2863b0baa42fb6890da6557dbed79c8e5373454408d8f3f8"
 dependencies = [
  "log",
  "nix",
@@ -1227,8 +1213,6 @@ dependencies = [
 [[package]]
 name = "nu-plugin-core"
 version = "0.116.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a74fa87014d0a9d854e1b12953049ed59139dd41b762bd655036319118490372"
 dependencies = [
  "interprocess",
  "log",
@@ -1244,8 +1228,6 @@ dependencies = [
 [[package]]
 name = "nu-plugin-protocol"
 version = "0.116.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bfc146873f7f6bb83fdbb8b176f2740a916e69e6eb8ebcc1aad51141f35359a"
 dependencies = [
  "nu-protocol",
  "nu-utils",
@@ -1258,8 +1240,6 @@ dependencies = [
 [[package]]
 name = "nu-protocol"
 version = "0.116.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b99f900ca528b33629b6dbe6c1b992fe9c14f36873fb3ac713cac56e05cb7fb"
 dependencies = [
  "brotli",
  "bstr",
@@ -1303,9 +1283,7 @@ dependencies = [
 
 [[package]]
 name = "nu-system"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5b98a8adf1e469b19c80d24253f6c6de2685a3c358b56ae5b55629c55185657"
+version = "0.116.0"
 dependencies = [
  "chrono",
  "itertools 0.15.0",
@@ -1325,9 +1303,7 @@ dependencies = [
 
 [[package]]
 name = "nu-utils"
-version = "0.116.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84f521367a3e9a70ce78759106801961f108f1bad9b80ec9195fcb5eec3a1d85"
+version = "0.116.0"
 dependencies = [
  "byteyarn",
  "crossterm",
